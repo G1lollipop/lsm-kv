@@ -1,2 +1,4 @@
 /build*/
 __pycache__/
+/bench/results/*/environment.json
+/bench/results/*/verification.log

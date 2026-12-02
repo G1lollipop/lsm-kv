@@ -1,0 +1,11 @@
+{
+  "keys": 2048,
+  "operations": 16384,
+  "repetitions": 5,
+  "memtable_bytes": 65536,
+  "source_sha256": "da1ffda5aa5256ca93a2cf65d2564c4929056591b63d8089043b924ac8c775dd",
+  "executable_sha256": "cb74df5dd0544d05a0302c1dbc696866afad94e1c9de2cdcca55dc4be702cf35",
+  "platform": "Linux container",
+  "compiler": "GCC 14.3.0",
+  "build_type": "Release"
+}
