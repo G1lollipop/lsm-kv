@@ -1,6 +1,15 @@
 # LSM-Tree Key-Value Store
 
-A C++20 embedded key-value store for binary strings. Each database lives in its own directory. Open one handle per directory and serialize calls on that handle.
+A C++20 embedded store for binary keys and values. It syncs a write-ahead log before acknowledging writes and uses indexed SSTables, Bloom filters and compaction for reads.
+
+| Question | Evidence |
+| --- | --- |
+| What survives a process exit? | The [recovery suite](tests/recovery.py) covers 12 scenarios, including forced exits during flush and compaction. [Linux test results](bench/results/docker-20261202-141017-403/test-results.md) |
+| How much work does a lookup avoid? | On missing keys within table ranges, Bloom filters cut median data-block reads per lookup from **9.90 to 0.08** across five Linux runs. [Benchmark results](bench/results/docker-20261202-141017-403/summary.md) |
+
+## Minimal example
+
+Each database lives in its own directory. Open one handle per directory and serialize calls on that handle.
 
 ```cpp
 #include "lsmkv/store.hpp"
